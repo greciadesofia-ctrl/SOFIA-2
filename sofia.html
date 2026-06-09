@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Para Sofía</title>
+    <style>
+        /* Fondo con el degradado: Morado de ella y Celeste tuyo */
+        body {
+            background: linear-gradient(135deg, #b39ddb 0%, #a5d6a7 0%, #81d4fa 100%);
+            color: #2e1a47;
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            padding: 15px;
+            box-sizing: border-box;
+        }
+
+        /* Tarjeta central elegante con detalles combinados */
+        .tarjeta-video {
+            width: 100%;
+            max-width: 450px;
+            text-align: center;
+            background: rgba(255, 255, 255, 0.92);
+            backdrop-filter: blur(10px);
+            padding: 25px;
+            border-radius: 24px;
+            box-shadow: 0 10px 30px rgba(103, 58, 183, 0.2); /* Sombra morada sutil */
+            border: 2px solid #81d4fa; /* Borde celeste */
+        }
+
+        /* Título con el morado de ella */
+        h1 {
+            font-size: 26px;
+            margin-bottom: 20px;
+            color: #673ab7; 
+            font-weight: 700;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.05);
+        }
+
+        /* Contenedor del video */
+        .contenedor-video {
+            position: relative;
+            width: 100%;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+            background-color: #000;
+            border: 1px solid #b39ddb; /* Borde morado claro para el video */
+        }
+
+        video {
+            width: 100%;
+            max-height: 55vh;
+            display: block;
+        }
+
+        /* Botón de reproducir en color Morado */
+        .boton-play {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: #673ab7; /* Morado principal */
+            color: white;
+            border: none;
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            font-size: 32px;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(103, 58, 183, 0.4);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+            z-index: 10;
+        }
+
+        .boton-play:hover {
+            transform: translate(-50%, -50%) scale(1.1);
+            background: #512da8; /* Morado un poco más oscuro al pasar el mouse */
+        }
+
+        /* Tu frase con el morado de ella y animación de latido */
+        .frase {
+            font-size: 24px;
+            font-weight: bold;
+            margin-top: 25px;
+            color: #5e35b1;
+            animation: latido 1.8s infinite ease-in-out;
+        }
+
+        @keyframes latido {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.04); }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="tarjeta-video">
+        <!-- DEDICATORIA -->
+        <h1>Para: Sofía ✨</h1>
+
+        <!-- CONTENEDOR CON VIDEO Y BOTÓN -->
+        <div class="contenedor-video">
+            <video id="miVideo" playsinline>
+                <source src="mi_video.mp4" type="video/mp4">
+                Tu celular no soporta este formato de video.
+            </video>
+            
+            <button class="boton-play" id="btnMagico" onclick="reproducirTodo()">❤️</button>
+        </div>
+
+        <!-- REPRODUCTOR DE AUDIO (Melendi - La Promesa) -->
+        <audio id="musicaFondo" loop>
+            <source src="la_promesa.mp3" type="audio/mpeg">
+        </audio>
+
+        <!-- TU FRASE -->
+        <div class="frase">No lo olvides, ¡te amo! ❤️</div>
+    </div>
+
+    <script>
+        function reproducirTodo() {
+            var video = document.getElementById('miVideo');
+            var audio = document.getElementById('musicaFondo');
+            var boton = document.getElementById('btnMagico');
+
+            audio.volume = 0.4;
+            audio.play();
+
+            video.play();
+            video.setAttribute("controls", "controls");
+
+            boton.style.display = 'none';
+        }
+    </script>
+
+</body>
+</html>
